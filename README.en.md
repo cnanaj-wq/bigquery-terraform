@@ -1,7 +1,7 @@
 <h1 align="center">Optimize a BigQuery table and keep the problem from coming back</h1>
 
 <p align="center">
-For Data Engineers and Tech Leads: a table that reads 98% fewer bytes on a monthly query, with rules tested by Terraform.
+A table that reads 98% fewer bytes on a monthly query, with rules tested by Terraform.
 </p>
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
