@@ -7,6 +7,7 @@ Pour les Data Engineers et Tech Leads : une table qui lit 98 % d'octets en moins
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
+  <img src="https://github.com/cnanaj-wq/bigquery-terraform/actions/workflows/ci.yml/badge.svg" alt="État de la CI">
   <img src="https://img.shields.io/badge/licence-MIT-1967d2" alt="Licence MIT">
   <img src="https://img.shields.io/badge/Terraform-%E2%89%A5%201.5-7b42bc" alt="Terraform 1.5 ou plus">
   <img src="https://img.shields.io/badge/donn%C3%A9es-synth%C3%A9tiques-1967d2" alt="Données synthétiques">
