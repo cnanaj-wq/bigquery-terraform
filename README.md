@@ -2,7 +2,12 @@
 
 **Optimisation, industrialisation et contrôle des coûts d'une table BigQuery de quittancement immobilier.**
 
-[`▶ CI`](https://github.com/cnanaj-wq/bigquery-terraform/actions/workflows/ci.yml) · [`Résultats`](docs/resultats.md) · [`Journal des changements`](CHANGELOG.md) · [`English`](README.en.md)
+[![CI](https://github.com/cnanaj-wq/bigquery-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/cnanaj-wq/bigquery-terraform/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-1967d2)](LICENSE)
+![Terraform 1.5 ou plus](https://img.shields.io/badge/Terraform-%E2%89%A5%201.5-7b42bc)
+![Données synthétiques](https://img.shields.io/badge/donn%C3%A9es-synth%C3%A9tiques-1967d2)
+
+[`Résultats`](docs/resultats.md) · [`Journal des changements`](CHANGELOG.md) · [`English`](README.en.md)
 
 `BigQuery` `Terraform` `SQL` `FinOps` `GitHub Actions` `Python` `Data Quality` `Infrastructure as Code`
 
@@ -43,13 +48,22 @@ Mesures du 28 décembre 2026, une exécution par situation.
 | Évolution depuis 2023, octets lus | 19,23 Mio | **3 360 octets** | Vue matérialisée |
 | Même requête relancée, octets facturés | 10 Mio | **0** | Cache |
 
+### Par où commencer
+
+| Objectif | Accès |
+|---|---|
+| Voir les gains mesurés | [Résultats détaillés](docs/resultats.md) |
+| Comprendre quel levier choisir | [Leviers d'optimisation](#4-leviers-doptimisation) |
+| Installer le projet | [Installation et démarrage](#8-installation-et-démarrage) |
+| Adapter la table à un autre besoin | [terraform/main.tf](terraform/main.tf) |
+
 ---
 
 ## Sommaire
 
-- [1. Contexte métier](#1-contexte-métier)
-- [2. Architecture technique](#2-architecture-technique)
-- [3. Organisation du dépôt](#3-organisation-du-dépôt)
+- [1. Contexte et besoin métier](#1-contexte-et-besoin-métier)
+- [2. Architecture de la solution](#2-architecture-de-la-solution)
+- [3. Arborescence du dépôt](#3-arborescence-du-dépôt)
 - [4. Leviers d'optimisation](#4-leviers-doptimisation)
 - [5. Garde-fous](#5-garde-fous)
 - [6. Contrôles automatisés](#6-contrôles-automatisés)
@@ -59,7 +73,7 @@ Mesures du 28 décembre 2026, une exécution par situation.
 
 ---
 
-## 1. Contexte métier
+## 1. Contexte et besoin métier
 
 Le quittancement regroupe les sommes demandées chaque mois aux locataires : loyer, charges et taxe.
 
@@ -79,7 +93,7 @@ Les montants sont stockés en centimes pour éviter les écarts d'arrondi.
 
 ---
 
-## 2. Architecture technique
+## 2. Architecture de la solution
 
 Terraform gère la structure. Le SQL gère les données.
 
@@ -109,7 +123,7 @@ flowchart LR
 
 ---
 
-## 3. Organisation du dépôt
+## 3. Arborescence du dépôt
 
 ```text
 bigquery-terraform/
