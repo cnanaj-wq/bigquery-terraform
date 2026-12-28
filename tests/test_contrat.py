@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 RACINE = Path(__file__).parent.parent
-SCHEMA = json.loads((RACINE / "schemas/quittancement.json").read_text(encoding="utf-8"))
-SQL = (RACINE / "sql/quittancement.sql").read_text(encoding="utf-8")
+SCHEMA = json.loads((RACINE / "terraform/schemas/quittancement.json").read_text(encoding="utf-8"))
+SQL = (RACINE / "sql/chargement/quittancement.sql").read_text(encoding="utf-8")
 TYPES = {colonne["name"]: colonne["type"] for colonne in SCHEMA}
 
 

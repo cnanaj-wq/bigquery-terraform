@@ -22,8 +22,10 @@ def a_blanc():
 
 
 def test_le_sql_produit_le_schema_terraform(a_blanc):
-    attendu = json.loads((RACINE / "schemas/quittancement.json").read_text(encoding="utf-8"))
-    job = a_blanc((RACINE / "sql/quittancement.sql").read_text(encoding="utf-8"))
+    attendu = json.loads(
+        (RACINE / "terraform/schemas/quittancement.json").read_text(encoding="utf-8")
+    )
+    job = a_blanc((RACINE / "sql/chargement/quittancement.sql").read_text(encoding="utf-8"))
 
     obtenu = [(champ.name, champ.field_type) for champ in job.schema]
 
