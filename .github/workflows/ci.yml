@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: hashicorp/setup-terraform@v4.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - run: uv sync --locked
+      - run: terraform init -backend=false -input=false
+      - run: uv run pre-commit run --all-files
+      - run: terraform test

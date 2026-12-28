@@ -1,0 +1,7 @@
+[
+  { "name": "quittance_id", "type": "STRING", "mode": "NULLABLE" },
+  { "name": "lot_id", "type": "STRING", "mode": "NULLABLE" },
+  { "name": "mois", "type": "DATE", "mode": "NULLABLE" },
+  { "name": "type_ligne", "type": "STRING", "mode": "NULLABLE" },
+  { "name": "montant_centimes", "type": "INTEGER", "mode": "NULLABLE" }
+]

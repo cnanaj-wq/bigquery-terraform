@@ -1,0 +1,28 @@
+[project]
+name = "bigquery-terraform"
+version = "0.1.0"
+description = "Table BigQuery optimisée, décrite et testée avec Terraform"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "google-cloud-bigquery>=3.25",
+  "pre-commit>=4.0",
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not bigquery'"
+markers = ["bigquery: interroge BigQuery à blanc, sans coût (authentification requise)"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
