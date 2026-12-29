@@ -50,6 +50,8 @@ Expected result: `Number of affected rows: 864000`.
 
 ## Interactive demo
 
+[Open the demo](https://cnanaj-wq.github.io/bigquery-terraform/?lang=en).
+
 The demo replays the measurements with no connection to Google Cloud. It shows which months BigQuery reads and what the test reports when a rule is removed.
 
 ```powershell

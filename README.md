@@ -52,7 +52,7 @@ Mesures du 28 décembre 2026, une exécution par situation.
 
 | Objectif | Accès |
 |---|---|
-| Essayer la démo interactive | [Lancer la démo en local](#6-ouvrir-la-démo-interactive) |
+| Essayer la démo interactive | [Ouvrir la démo](https://cnanaj-wq.github.io/bigquery-terraform/) |
 | Voir les gains mesurés | [Résultats détaillés](docs/resultats.md) |
 | Comprendre quel levier choisir | [Leviers d'optimisation](#4-leviers-doptimisation) |
 | Installer le projet | [Installation et démarrage](#8-installation-et-démarrage) |
@@ -287,6 +287,8 @@ terraform -chdir=terraform test
 ```
 
 ### 6. Ouvrir la démo interactive
+
+Elle est [en ligne](https://cnanaj-wq.github.io/bigquery-terraform/). Pour la lancer en local, suivre les étapes ci-dessous.
 
 La démo rejoue les mesures du 28 décembre 2026, sans connexion à Google Cloud. Elle montre les mois lus par BigQuery et ce que signale le test quand une règle est retirée.
 
