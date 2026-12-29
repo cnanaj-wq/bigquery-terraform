@@ -48,6 +48,16 @@ terraform -chdir=terraform apply
 
 Expected result: `Number of affected rows: 864000`.
 
+## Interactive demo
+
+The demo replays the measurements with no connection to Google Cloud. It shows which months BigQuery reads and what the test reports when a rule is removed.
+
+```powershell
+uv run python -m http.server 8000 --directory docs
+```
+
+Then open `http://localhost:8000/?lang=en`.
+
 ## Limitations
 
 - The table is small: these measurements validate the method, not a saving in euros.

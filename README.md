@@ -52,6 +52,7 @@ Mesures du 28 décembre 2026, une exécution par situation.
 
 | Objectif | Accès |
 |---|---|
+| Essayer la démo interactive | [Lancer la démo en local](#6-ouvrir-la-démo-interactive) |
 | Voir les gains mesurés | [Résultats détaillés](docs/resultats.md) |
 | Comprendre quel levier choisir | [Leviers d'optimisation](#4-leviers-doptimisation) |
 | Installer le projet | [Installation et démarrage](#8-installation-et-démarrage) |
@@ -143,7 +144,8 @@ bigquery-terraform/
 │   └── observabilite/             suivi des partitions
 │
 ├── tests/                         tests Python
-└── docs/                          résultats et captures
+├── scripts/generer_demo.py        données de la démo, tirées du dépôt
+└── docs/                          démo interactive, résultats et captures
 ```
 
 ---
@@ -282,6 +284,20 @@ Résultat attendu : `Number of affected rows: 864000`. Cette étape ne se lance 
 uv sync
 uv run pytest
 terraform -chdir=terraform test
+```
+
+### 6. Ouvrir la démo interactive
+
+La démo rejoue les mesures du 28 décembre 2026, sans connexion à Google Cloud. Elle montre les mois lus par BigQuery et ce que signale le test quand une règle est retirée.
+
+```powershell
+uv run python -m http.server 8000 --directory docs
+```
+
+Ouvrir ensuite `http://localhost:8000`. Après une modification des mesures, du SQL ou des tests, régénérer les données :
+
+```powershell
+uv run python scripts/generer_demo.py
 ```
 
 ---

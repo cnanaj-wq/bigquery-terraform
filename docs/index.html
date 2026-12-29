@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light" data-title-fr="BigQuery FinOps avec Terraform : la démo" data-title-en="BigQuery FinOps with Terraform: the demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>BigQuery FinOps avec Terraform : la démo</title>
+<meta name="description" content="Démo interactive : quels mois BigQuery lit-il pour répondre à une question, et quelles règles Terraform empêchent la dépense de revenir ? Mesures réelles, données synthétiques.">
+<link rel="icon" href="socle/favicon.svg" type="image/svg+xml">
+<script src="socle/prefs.js"></script>
+<link rel="stylesheet" href="socle/socle.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cnanaj-wq.github.io/">Cédric NANA</a>
+    <nav data-label-fr="Sections de la démo" data-label-en="Demo sections">
+      <a href="#lecture"><span lang="fr">Lecture</span><span lang="en">Reads</span></a>
+      <a href="#regles"><span lang="fr">Règles</span><span lang="en">Rules</span></a>
+      <a href="#montants"><span lang="fr">Montants</span><span lang="en">Amounts</span></a>
+      <a href="#limites"><span lang="fr">Limites</span><span lang="en">Limits</span></a>
+    </nav>
+    <button class="tool" type="button" data-theme-bouton data-label-fr="Changer entre thème clair et sombre" data-label-en="Switch between light and dark theme"><span lang="fr">Thème</span><span lang="en">Theme</span></button>
+    <button class="tool" type="button" data-langue><span lang="fr">English</span><span lang="en">Français</span></button>
+  </div>
+</header>
+
+<div class="nature"><p class="wrap">
+  <span lang="fr">Données synthétiques. Octets mesurés dans BigQuery le 28 décembre 2026, rejoués ici sans connexion à Google Cloud.</span>
+  <span lang="en">Synthetic data. Bytes measured in BigQuery on 28 December 2026, replayed here with no connection to Google Cloud.</span>
+</p></div>
+
+<main id="contenu">
+<section id="lecture">
+  <div class="wrap">
+    <h1><span lang="fr">BigQuery lisait 48 mois pour en afficher un</span><span lang="en">BigQuery was reading 48 months to show one</span></h1>
+    <p class="lead">
+      <span lang="fr">Posez une question, changez de table et regardez les mois que BigQuery parcourt pour répondre.</span>
+      <span lang="en">Ask a question, switch tables and watch which months BigQuery goes through to answer.</span>
+    </p>
+    <noscript><p>Cette démo a besoin de JavaScript. Les mesures sont aussi dans le fichier resultats.md du dépôt.</p></noscript>
+
+    <div class="banc">
+      <div class="reglages">
+        <fieldset class="choix" id="questions"><legend><span lang="fr">Question posée</span><span lang="en">Question asked</span></legend></fieldset>
+        <fieldset class="choix" id="situations"><legend><span lang="fr">Où BigQuery cherche</span><span lang="en">Where BigQuery looks</span></legend></fieldset>
+      </div>
+      <div class="lecture">
+        <div class="calendrier" id="calendrier" role="img"></div>
+        <p class="constat" id="constat" aria-live="polite"></p>
+        <dl class="octets" id="octets">
+          <div><dt><span lang="fr">Octets lus</span><span lang="en">Bytes read</span></dt><dd id="lus"></dd></div>
+          <div><dt><span lang="fr">Octets facturés</span><span lang="en">Bytes billed</span></dt><dd id="factures"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <details class="requete"><summary><span lang="fr">Voir la requête SQL</span><span lang="en">See the SQL query</span></summary><pre id="sql" tabindex="0"></pre></details>
+
+    <div class="defile"><table id="mesures">
+      <thead><tr>
+        <th scope="col"><span lang="fr">Question</span><span lang="en">Question</span></th>
+        <th scope="col"><span lang="fr">Lecture</span><span lang="en">Read from</span></th>
+        <th scope="col" class="n"><span lang="fr">Octets lus</span><span lang="en">Bytes read</span></th>
+        <th scope="col" class="n"><span lang="fr">Octets facturés</span><span lang="en">Bytes billed</span></th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="regles">
+  <div class="wrap">
+    <h2><span lang="fr">Retirez une règle, le test échoue</span><span lang="en">Remove a rule and the test fails</span></h2>
+    <p class="lead">
+      <span lang="fr">Le gain tient tant que la structure de la table ne change pas. Cinq règles Terraform sont vérifiées par la CI, sans accès à Google Cloud. Désactivez-en une pour voir ce que la CI signalerait.</span>
+      <span lang="en">The gain holds as long as the table structure does not change. Five Terraform rules are checked by the CI, with no access to Google Cloud. Turn one off to see what the CI would report.</span>
+    </p>
+    <div class="atelier">
+      <ul class="regles" id="listeRegles"></ul>
+      <div class="verdict" id="verdict" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="montants">
+  <div class="wrap">
+    <h2><span lang="fr">Aucun montant n'a bougé</span><span lang="en">Not a single amount changed</span></h2>
+    <p class="lead">
+      <span lang="fr">Lire moins ne doit pas changer la réponse. Voici les totaux de septembre 2026 calculés sur les deux tables.</span>
+      <span lang="en">Reading less must not change the answer. Here are the September 2026 totals computed on both tables.</span>
+    </p>
+    <div class="defile"><table id="totaux">
+      <thead><tr>
+        <th scope="col"><span lang="fr">Type</span><span lang="en">Type</span></th>
+        <th scope="col" class="n"><span lang="fr">Table d'origine</span><span lang="en">Original table</span></th>
+        <th scope="col" class="n"><span lang="fr">Table optimisée</span><span lang="en">Optimised table</span></th>
+        <th scope="col" class="n"><span lang="fr">Écart</span><span lang="en">Gap</span></th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <h2><span lang="fr">Ce que ces mesures ne disent pas</span><span lang="en">What these measurements do not say</span></h2>
+    <ul class="limites">
+      <li><span lang="fr">Elles ne représentent pas une économie en euros : la table est volontairement petite, 864 000 lignes.</span><span lang="en">They are not savings in euros: the table is deliberately small, at 864,000 rows.</span></li>
+      <li><span lang="fr">Sans cache, chaque requête est facturée au moins 10 Mio. Le gain facturé est donc plus faible que le gain de lecture.</span><span lang="en">Without the cache, each query is billed at least 10 MiB. The billing gain is therefore smaller than the reading gain.</span></li>
+      <li><span lang="fr">Chaque situation a été exécutée une seule fois : les temps de calcul ne sont pas comparés.</span><span lang="en">Each situation was run once: compute times are not compared.</span></li>
+      <li><span lang="fr">Le gain du clustering n'a pas été mesuré, car les partitions sont trop petites.</span><span lang="en">The clustering gain was not measured, because the partitions are too small.</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-ink" href="https://github.com/cnanaj-wq/bigquery-terraform"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span></a>
+      <a class="btn" href="https://cnanaj-wq.github.io/#projets"><span lang="fr">Voir les autres projets</span><span lang="en">See the other projects</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="wrap"><p>
+  <span lang="fr">Cédric NANA, consultant senior BI &amp; Data. Démonstration réalisée sur des données synthétiques.</span>
+  <span lang="en">Cédric NANA, senior BI &amp; Data consultant. Demonstration built on synthetic data.</span>
+</p></div></footer>
+
+<script src="socle/vendor/motion.js"></script>
+<script src="socle/socle.js"></script>
+<script src="donnees.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
